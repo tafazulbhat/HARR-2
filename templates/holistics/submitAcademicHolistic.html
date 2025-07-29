@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Info</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <h2 class="text-warning border-bottom pb-2 mb-4">RESULTS</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item"><strong>Recommended Stream:</strong> {{ data.recommended }}</li>
+            <li class="list-group-item"><strong>Second Best Stream:</strong> {{ data.second }}</li>
+            <li class="list-group-item"><strong>Medical Score:</strong> {{ data.Medical }}</li>
+            <li class="list-group-item"><strong>Non-Medical Score:</strong> {{ data['Non-Medical'] }}</li>
+            <li class="list-group-item"><strong>Commerce Score:</strong> {{ data.Commerce }}</li>
+            <li class="list-group-item"><strong>Arts Score:</strong> {{ data.Arts }}</li>
+        </ul>
+
+        <h2 class="text-warning border-bottom pb-2 mb-4">All Collected Data</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item"><strong>Name:</strong> {{ data.name }}</li>
+            <li class="list-group-item"><strong>Age:</strong> {{ data.age }}</li>
+            <li class="list-group-item"><strong>Gender:</strong> {{ data.gender }}</li>
+            <li class="list-group-item"><strong>Email:</strong> {{ data.email }}</li>
+            <li class="list-group-item"><strong>Phone:</strong> {{ data.phone }}</li>
+            <li class="list-group-item"><strong>Grade Level:</strong> {{ data.grade }}</li>
+            <li class="list-group-item"><strong>Mathematics Score:</strong> {{ data.math }}</li>
+            <li class="list-group-item"><strong>Language Score:</strong> {{ data.language }}</li>
+            <li class="list-group-item"><strong>Science Score:</strong> {{ data.science }}</li>
+            <li class="list-group-item"><strong>Social Science Score:</strong> {{ data.social_science }}</li>
+            <li class="list-group-item"><strong>Computer Science Score:</strong> {{ data.cs_science }}</li>
+            <li class="list-group-item"><strong>Physical Education Score:</strong> {{ data.physical_education }}</li>
+            <li class="list-group-item"><strong>Percentage:</strong> {{ data.percentage }}</li>
+            <li class="list-group-item"><strong>Logical Reasoning:</strong> {{ data.logical_reasoning }}</li>
+            <li class="list-group-item"><strong>Verbal Reasoning:</strong> {{ data.verbal_reasoning }}</li>
+            <li class="list-group-item"><strong>Creativity:</strong> {{ data.creativity }}</li>
+            <li class="list-group-item"><strong>Analytical Skills:</strong> {{ data.analytical }}</li>
+            <li class="list-group-item"><strong>Leadership Skills:</strong> {{ data.leadership }}</li>
+            <li class="list-group-item"><strong>Problem Solving:</strong> {{ data.problem_solving }}</li>
+            <li class="list-group-item"><strong>Decision Making:</strong> {{ data.decision_making }}</li>
+            <li class="list-group-item"><strong>Social Skills:</strong> {{ data.social_skills }}</li>
+            <li class="list-group-item"><strong>Subject of Interest:</strong> {{ data.subject_of_interest }}</li>
+            <li class="list-group-item"><strong>Hobby:</strong> {{ data.hobby }}</li>
+            <li class="list-group-item"><strong>Sports Participation:</strong> {{ data.sports_participation }}</li>
+            <li class="list-group-item"><strong>Previous Year Mathematics Score:</strong> {{ data.y_math_score }}</li>
+            <li class="list-group-item"><strong>Previous Year Science Score:</strong> {{ data.y_science_score }}</li>
+            <li class="list-group-item"><strong>Previous Year Language Score:</strong> {{ data.y_language_score }}</li>
+            <li class="list-group-item"><strong>Previous Year Social Science Score:</strong> {{ data.y_social_score }}</li>
+            <li class="list-group-item"><strong>Previous Year Computer Science Score:</strong> {{ data.y_cs_score }}</li>
+            <li class="list-group-item"><strong>Previous Year Physical Education Score:</strong> {{ data.y_pe_score }}</li>
+            <li class="list-group-item"><strong>Previous Year Percentage:</strong> {{ data.y_percentage }}</li>
+            <li class="list-group-item"><strong>Current Year Mathematics Score:</strong> {{ data.z_math_score }}</li>
+            <li class="list-group-item"><strong>Current Year Science Score:</strong> {{ data.z_science_score }}</li>
+            <li class="list-group-item"><strong>Current Year Language Score:</strong> {{ data.z_language_score }}</li>
+            <li class="list-group-item"><strong>Current Year Social Science Score:</strong> {{ data.z_social_score }}</li>
+            <li class="list-group-item"><strong>Current Year Computer Science Score:</strong> {{ data.z_cs_score }}</li>
+            <li class="list-group-item"><strong>Current Year Physical Education Score:</strong> {{ data.z_pe_score }}</li>
+            <li class="list-group-item"><strong>Current Year Percentage:</strong> {{ data.z_percentage }}</li>
+        </ul>
+
+        <h2 class="text-warning border-bottom pb-2 mb-4">RIASEC Results</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item"><strong>Realistic:</strong> {{ data.R }}</li>
+            <li class="list-group-item"><strong>Investigative:</strong> {{ data.I }}</li>
+            <li class="list-group-item"><strong>Artistic:</strong> {{ data.A }}</li>
+            <li class="list-group-item"><strong>Social:</strong> {{ data.S }}</li>
+            <li class="list-group-item"><strong>Enterprising:</strong> {{ data.E }}</li>
+            <li class="list-group-item"><strong>Conventional:</strong> {{ data.C }}</li>
+            <li class="list-group-item"><strong>Top Code:</strong> {{ data.top_code }}</li>
+        </ul>
+
+        <h2 class="text-warning border-bottom pb-2 mb-4">MBTI Results</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item"><strong>MBTI Type:</strong> {{ data.type }}</li>
+            <li class="list-group-item"><strong>Extraversion (E):</strong> {{ data.E }}</li>
+            <li class="list-group-item"><strong>Introversion (I):</strong> {{ data.I }}</li>
+            <li class="list-group-item"><strong>Sensing (S):</strong> {{ data.S }}</li>
+            <li class="list-group-item"><strong>Intuition (N):</strong> {{ data.N }}</li>
+            <li class="list-group-item"><strong>Thinking (T):</strong> {{ data.T }}</li>
+            <li class="list-group-item"><strong>Feeling (F):</strong> {{ data.F }}</li>
+            <li class="list-group-item"><strong>Judging (J):</strong> {{ data.J }}</li>
+            <li class="list-group-item"><strong>Perceiving (P):</strong> {{ data.P }}</li>
+        </ul>
+
+        <h2 class="text-warning border-bottom pb-2 mb-4">Gardner's Multiple Intelligences</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item"><strong>Linguistic:</strong> {{ data.scores.Linguistic }}</li>
+            <li class="list-group-item"><strong>Logical-Mathematical:</strong> {{ data.scores.Logical }}</li>
+            <li class="list-group-item"><strong>Spatial:</strong> {{ data.scores.Spatial }}</li>
+            <li class="list-group-item"><strong>Bodily-Kinesthetic:</strong> {{ data.scores.Bodily }}</li>
+            <li class="list-group-item"><strong>Musical:</strong> {{ data.scores.Musical }}</li>
+            <li class="list-group-item"><strong>Interpersonal:</strong> {{ data.scores.Interpersonal }}</li>
+            <li class="list-group-item"><strong>Intrapersonal:</strong> {{ data.scores.Intrapersonal }}</li>
+            <li class="list-group-item"><strong>Naturalistic:</strong> {{ data.scores.Naturalistic }}</li>
+        </ul>
+        <p class="bg-white border rounded p-3 mb-4"><strong>Top Intelligence:</strong> {{ data.top }}</p>
+
+        <!-- Final Prediction -->
+        <li class="list-group-item bg-warning-subtle border border-warning rounded mb-4">
+           
+        </li>
+    </div>
+    <!-- Bootstrap JS (optional, for interactive components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MBTI Personality Test</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #fff8f3;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .container {
+      max-width: 900px;
+    }
+    h2 {
+      color: #ff7849;
+      font-weight: 700;
+    }
+    .question-pair {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
+    }
+    .question {
+      flex: 0 0 48%;
+    }
+    .question p {
+      color: #797777;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .form-check-label {
+      margin-left: 6px;
+    }
+    .form-check-input:checked {
+      background-color: #ff7849;
+      border-color: #ff7849;
+    }
+    .btn-submit {
+      background-color: #ff7849;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+    .btn-submit:hover {
+      background-color: #e65c00;
+    }
+  </style>
+</head>
+<body>
+<div class="container py-5">
+  <h2 class="text-center mb-4">MBTI Personality Test</h2>
+  <p class="text-center text-muted mb-4">Rate each statement from 1 (Strongly Disagree) to 5 (Strongly Agree)</p>
+  
+  <form id="mbtiForm" method="POST" action="{{ url_for('mbtiHolistic') }}">
+    <div id="questionContainer"></div>
+
+    <input type="hidden" name="mbti_type" id="mbti_type">
+    <input type="hidden" name="score_E" id="score_E">
+    <input type="hidden" name="score_I" id="score_I">
+    <input type="hidden" name="score_S" id="score_S">
+    <input type="hidden" name="score_N" id="score_N">
+    <input type="hidden" name="score_T" id="score_T">
+    <input type="hidden" name="score_F" id="score_F">
+    <input type="hidden" name="score_J" id="score_J">
+    <input type="hidden" name="score_P" id="score_P">
+
+    <div class="text-center mt-4">
+      <button type="submit" class="btn btn-submit">Submit</button>
+    </div>
+  </form>
+</div>
+
+<script>
+const questions = [
+  { text: "I feel energized when I interact with a group of people.", type: "E" },
+  { text: "I enjoy being the center of attention.", type: "E" },
+  { text: "I speak before I think.", type: "E" },
+  { text: "I feel drained after socializing.", type: "I" },
+  { text: "I enjoy deep one-on-one conversations.", type: "I" },
+  { text: "I need time alone to recharge.", type: "I" },
+  { text: "I trust facts over ideas.", type: "S" },
+  { text: "I like to focus on details.", type: "S" },
+  { text: "I enjoy practical tasks.", type: "S" },
+  { text: "I enjoy imagining future possibilities.", type: "N" },
+  { text: "I notice patterns and underlying meanings.", type: "N" },
+  { text: "I value creativity over practicality.", type: "N" },
+  { text: "I make decisions using logic and reason.", type: "T" },
+  { text: "I prioritize fairness over compassion.", type: "T" },
+  { text: "I enjoy debating and discussing different views.", type: "T" },
+  { text: "I make decisions based on how others feel.", type: "F" },
+  { text: "I try to maintain harmony in my relationships.", type: "F" },
+  { text: "I often empathize with people’s emotions.", type: "F" },
+  { text: "I prefer to plan everything in advance.", type: "J" },
+  { text: "I feel comfortable with routines and rules.", type: "J" },
+  { text: "I like knowing what's next.", type: "J" },
+  { text: "I’m spontaneous and flexible.", type: "P" },
+  { text: "I keep my options open until the last minute.", type: "P" },
+  { text: "I dislike being tied to a strict schedule.", type: "P" },
+];
+
+const container = document.getElementById("questionContainer");
+
+for (let i = 0; i < questions.length; i += 2) {
+  const q1 = questions[i];
+  const q2 = questions[i + 1];
+  const div = document.createElement("div");
+  div.className = "question-pair";
+  div.innerHTML = [q1, q2].map((q, j) => `
+    <div class="question">
+      <p><strong>${i + j + 1}. ${q.text}</strong></p>
+      ${[1, 2, 3, 4, 5].map(val => `
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="q${i + j}" value="${val}" required>
+          <label class="form-check-label">${val}</label>
+        </div>`).join("")}
+    </div>
+  `).join("");
+  container.appendChild(div);
+}
+
+document.getElementById("mbtiForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name='q${i}']:checked`);
+    if (selected) {
+      scores[q.type] += parseInt(selected.value);
+    }
+  });
+
+  const result =
+    (scores.E >= scores.I ? "E" : "I") +
+    (scores.S >= scores.N ? "S" : "N") +
+    (scores.T >= scores.F ? "T" : "F") +
+    (scores.J >= scores.P ? "J" : "P");
+
+  document.getElementById("mbti_type").value = result;
+  document.getElementById("score_E").value = scores.E;
+  document.getElementById("score_I").value = scores.I;
+  document.getElementById("score_S").value = scores.S;
+  document.getElementById("score_N").value = scores.N;
+  document.getElementById("score_T").value = scores.T;
+  document.getElementById("score_F").value = scores.F;
+  document.getElementById("score_J").value = scores.J;
+  document.getElementById("score_P").value = scores.P;
+
+  this.submit();
+});
+</script>
+</body>
+</html>
