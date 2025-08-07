@@ -14,7 +14,7 @@ app.secret_key="harrai_secret_key"
 
 connection_string = (
     'DRIVER={ODBC Driver 17 for SQL Server};'
-    'SERVER=LAPTOP-PLH51RCN\SQLEXPRESS;'
+    'SERVER=DESKTOP-LLSGT0D\SQLEXPRESS;'
     'DATABASE=HARR_PROJECT;'
     'Trusted_Connection=yes;'
 )
@@ -52,7 +52,18 @@ def mbti():
 @app.route('/gardener')
 def gardener():
      return render_template('personality/gardener.html')
- 
+
+#simple gardener test
+@app.route('/team')
+def team():
+     return render_template('team.html')
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+
+
 #simple academic test 
 @app.route('/academic_instructions', methods=["GET", "POST"])
 def academic_instructions():
@@ -558,7 +569,7 @@ def harres():
             row = cursor.fetchone()
         
             
-            query2 = "SELECT * FROM improvmentERP WHERE Name = ? AND Student_ID = ?"
+            query2 = "SELECT * FROM improvementERP WHERE Name = ? AND Student_ID = ?"
             cursor.execute(query2, (name, student_id))
             row2 = cursor.fetchone()
             conn.close()
